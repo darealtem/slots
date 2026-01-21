@@ -1,0 +1,82 @@
+
+import random #import the ability to roll random numbers
+
+def main():
+    # Initialize tokens and rounds played
+    tokens = 3  # Start with 5 tokens, you can adjust this number
+    rounds_played = 0
+    check = True
+    while (check == True):
+        while tokens > 0:
+            # Display the number of tokens left
+            print(f"\nYou have {tokens} tokens.")
+            play = input("Spend 1 token to play? (y/n) ")
+            if play == "l":
+                lose = int(input("How much do you want to lose? "))
+                tokens -= int(lose)
+            if play == "a":
+                add = int(input("How many tokens would you like to add? "))
+                tokens += int(add)
+            if play == "7":
+                hakari = input("Enter his favorite number! ")
+                if hakari == "7":
+                    slot3 = 7
+                    slot2 = slot3
+                    slot1 = slot2
+                    print(f"{slot1} | {slot2} | {slot3}")
+                    if slot1 == slot1 == slot3:
+                        print("JACKPOT!!!! YOU ARE THE RESTLESS GAMBLER!!!!")
+                        print(r"""
+                                ⠀⣴⠛⢷⡀⣏⠈⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                                ⠀⠙⣄⡠⠻⣿⣆⠊⢳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                                ⢤⣀⠘⢧⣀⠌⠻⣦⡀⠙⡶⠲⢠⣰⣾⣿⣦⣄⣶⣠⣤⠀⡀⠀⠀⠀⠀⠀⠀⠀
+                                ⣄⡈⠉⠛⡿⣦⢀⠬⢉⠜⠅⣜⡄⠙⠻⣛⣿⣿⣿⣿⣿⣿⣿⣕⣄⠀⠀⠀⠀⠀
+                                ⠀⠙⠒⠲⣤⡤⠒⢁⡖⢶⡈⠀⡔⠀⠀⡄⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀
+                                ⠀⢀⣠⡾⠛⢛⡖⠈⠙⠠⠶⢂⡨⠅⠉⢲⣿⣿⡿⣾⣿⣵⣿⣿⣿⠀⠀⠀⠀⠀
+                                ⢠⡏⢰⢈⠦⠂⣱⣄⣀⣀⣠⢺⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⠃⠀⠀⠀⠀⠀
+                                ⡇⡎⠈⡂⡀⠝⠳⢈⠠⣝⡎⣿⣿⣿⣿⣽⣿⣿⣿⣿⣿⣿⣿⣟⡀⠀⠀⠀⠀⠀
+                                ⡁⢚⠠⡐⠨⠐⢰⢃⠫⡎⠾⢏⢟⡿⣇⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⡄⠀⠀⠀⠀
+                                ⡷⢣⢈⣂⠀⠰⡇⠖⠈⠣⡂⠈⠀⢷⣿⠿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀
+                                ⠙⢦⣁⣖⠒⠁⠀⠀⢠⣯⠆⠰⠀⢸⣾⣿⣾⣿⣿⣿⣿⣿⣽⣿⣿⣿⣷⣂⠀⠀
+                                ⠀⠀⠀⠩⣦⣀⡐⢲⢌⢅⠀⡀⡖⡸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣆⠀
+                                ⠀⠀⠀⠀⣿⣿⡻⣶⣤⣝⡡⢾⣡⣷⢛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄
+                                ⠀⠀⠀⠀⢛⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣿⡏
+                                ⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠰
+                                ⠀⠀⠀⠀⠀⠀⣠⢭⣡⣽⣿⣽⣿⣿⣿⣿⣿⣿⣽⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⠘
+                                ⠀⠀⠀⠀⠀⣼⠗⣮⣧⢀⣑⠾⢿⣿⣿⣿⣿⣿⣿⣿⣛⣿⣿⣿⣿⣿⡣⡢⠐⡀
+                                ⠀⠀⠀⠀⠀⡇⢸⠁⠀⠆⠒⠈⣩⣿⠻⠟⠉⠙⠿⠚⠛⠛⠒⠉⢛⠦⣶⠏⠀⠀
+                                ⠀⠀⠀⠀⠀⠉⠻⡵⢥⣶⠴⠋⠋⠁⠀⠀⠀⠸⣇⡠⣪⠤⠈⠰⠃⠕⡙⡦⠀⠀
+                                ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡗⠀⠀⡀⠀⠀⠃⠁⠘⠄⠀
+                                ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⠀⠈⠀⠀⠀⠀⠀⠈⡖
+                                ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⡀⠀⠀⠀⠀⠀⠀⠐
+                                ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣄⠀⠀⠀⠀⠀⠀""")
+                        tokens*= 7
+            if play == "n":
+                print(f"\nYou played {rounds_played} rounds and finished with {tokens} tokens.")
+                check = False
+                break  # Exit loop if user doesn't want to play
+            elif play == "y":
+                # Deduct one token
+                tokens -= 1
+                rounds_played += 1
+
+                # Generate three random slots
+                slot1, slot2, slot3 = random.randint(1, 7), random.randint(1, 7), random.randint(1, 7)
+                print(f"{slot1} | {slot2} | {slot3}")
+
+                # Check for matches
+                if slot1 == slot2 == slot3:
+                    print("3 in a row! You doubled your tokens!")
+                    tokens *= 2  # Double the tokens
+                elif slot1 == slot2 or slot2 == slot3 or slot1 == slot3:
+                    print("Pair, not bad. You earned 2 tokens!")
+                    tokens += 2  # Add two tokens for a pair
+                else:
+                    print("No matches...")
+        else:
+            # After exiting the loop, display rounds played and tokens left
+            print(f"\nYou played {rounds_played} rounds and finished with {tokens} tokens.")
+            break
+    # Run the slot machine
+if __name__ == "__main__":
+        main()
